@@ -1,0 +1,21 @@
+name: DailyRewards
+version: '${version}'
+main: io.github.riangrodrigues.dailyrewards.DailyRewardsPlugin
+api-version: '1.21'
+author: Rian Guedes Rodrigues
+description: 7-day streak daily rewards GUI plugin with async SQLite persistence for Paper 1.21.
+
+commands:
+  daily:
+    description: Open the 7-day daily rewards menu or manage rewards.
+    usage: /daily [reload|reset <player>]
+    aliases: [dailyrewards, rewards]
+    permission: dailyrewards.use
+
+permissions:
+  dailyrewards.use:
+    description: Allows players to open and claim daily rewards.
+    default: true
+  dailyrewards.admin:
+    description: Allows reloading configuration and resetting player streaks.
+    default: op

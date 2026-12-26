@@ -1,0 +1,114 @@
+# DailyRewards Configuration (Paper 1.21+)
+# Supports MiniMessage formatting: https://docs.advntr.dev/minimessage/format.html
+
+settings:
+  # Minimum hours between claims.
+  cooldown-hours: 24
+  # Extra hours after cooldown before a player's streak resets to Day 1.
+  # Example: 24h cooldown + 24h grace = player must claim within 48h of last claim.
+  streak-grace-hours: 24
+  # Sound played when a reward is claimed (Minecraft sound key, e.g. entity.player.levelup, or "" to disable).
+  claim-sound: entity.player.levelup
+
+gui:
+  title: "<gradient:#2b8a3e:#1c7ed6><bold>Daily Rewards</bold></gradient>"
+  border-material: GRAY_STAINED_GLASS_PANE
+  claimed-material: LIME_STAINED_GLASS_PANE
+  cooldown-material: CLOCK
+  locked-material: IRON_BARS
+  status:
+    available: "<green><bold>CLICK TO CLAIM</bold></green>"
+    claimed: "<gray>Already claimed this cycle</gray>"
+    cooldown: "<yellow>Available in <white><time></white></yellow>"
+    locked: "<red>Locked — claim Day <next_day> first</red>"
+
+messages:
+  prefix: "<dark_gray>[<green>Daily</green>]</dark_gray> "
+  claimed: "<green>You claimed <white><reward></white>! Current streak: <gold><streak> day(s)</gold>.</green>"
+  on-cooldown: "<yellow>You already claimed today. Come back in <white><time></white>.</yellow>"
+  wrong-day: "<red>You need to claim <white>Day <next_day></white> next.</red>"
+  reloaded: "<green>DailyRewards configuration reloaded.</green>"
+  reset-done: "<green>Reset daily reward progress for <white><target></white>.</green>"
+  player-not-found: "<red>Player <white><target></white> has never joined this server.</red>"
+  no-permission: "<red>You do not have permission to do that.</red>"
+  players-only: "<red>Only players can open the rewards menu.</red>"
+  storage-error: "<red>Could not access reward storage right now. Try again shortly.</red>"
+
+# Configure up to 7 consecutive daily reward tiers (slots 10-16 in the GUI).
+# Placeholders in commands: %player%
+rewards:
+  1:
+    name: "<green>Day 1 — Starter Pack</green>"
+    material: IRON_INGOT
+    lore:
+      - "<gray>A small boost to kick off your streak.</gray>"
+      - ""
+      - "<white>• 8x Iron Ingot</white>"
+      - "<white>• 16x Cooked Beef</white>"
+    commands:
+      - "give %player% iron_ingot 8"
+      - "give %player% cooked_beef 16"
+  2:
+    name: "<green>Day 2 — Miner's Pouch</green>"
+    material: COAL
+    lore:
+      - "<gray>Keep the streak going!</gray>"
+      - ""
+      - "<white>• 32x Torch</white>"
+      - "<white>• 16x Coal</white>"
+    commands:
+      - "give %player% torch 32"
+      - "give %player% coal 16"
+  3:
+    name: "<aqua>Day 3 — Adventurer's Cache</aqua>"
+    material: GOLDEN_APPLE
+    lore:
+      - "<gray>Mid-week survival supplies.</gray>"
+      - ""
+      - "<white>• 2x Golden Apple</white>"
+      - "<white>• 16x Experience Bottle</white>"
+    commands:
+      - "give %player% golden_apple 2"
+      - "give %player% experience_bottle 16"
+  4:
+    name: "<aqua>Day 4 — Emerald Bonus</aqua>"
+    material: EMERALD
+    lore:
+      - "<gray>Over halfway to the weekly jackpot.</gray>"
+      - ""
+      - "<white>• 12x Emerald</white>"
+    commands:
+      - "give %player% emerald 12"
+  5:
+    name: "<gold>Day 5 — Diamond Stash</gold>"
+    material: DIAMOND
+    lore:
+      - "<gray>Consistent players get rewarded.</gray>"
+      - ""
+      - "<white>• 4x Diamond</white>"
+    commands:
+      - "give %player% diamond 4"
+  6:
+    name: "<gold>Day 6 — Enchanted Kit</gold>"
+    material: LAPIS_LAZULI
+    lore:
+      - "<gray>One day away from the grand prize!</gray>"
+      - ""
+      - "<white>• 32x Lapis Lazuli</white>"
+      - "<white>• 32x Experience Bottle</white>"
+    commands:
+      - "give %player% lapis_lazuli 32"
+      - "give %player% experience_bottle 32"
+  7:
+    name: "<light_purple><bold>Day 7 — Weekly Jackpot</bold></light_purple>"
+    material: NETHER_STAR
+    lore:
+      - "<gray>Full 7-day streak completed!</gray>"
+      - ""
+      - "<white>• 1x Enchanted Golden Apple</white>"
+      - "<white>• 8x Diamond</white>"
+      - "<white>• 1x Name Tag</white>"
+    commands:
+      - "give %player% enchanted_golden_apple 1"
+      - "give %player% diamond 8"
+      - "give %player% name_tag 1"
